@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shopping Cart</title>
+</head>
+<body>
+
+    <h1>Online Shopping Store</h1>
+
+    <h2>Wireless Mouse</h2>
+    <p>Price: Rs. 1500</p>
+
+    <button id="add-to-cart">
+        Add to cart
+    </button>
+
+    <h2>Shopping Cart</h2>
+
+    <p>Cart Count: <span role="status"
+       aria-label="Cart item count">0</span></p>
+
+    <ul id="cart-items"></ul>
+
+    <script>
+        let count = 0;
+
+        document.getElementById("add-to-cart")
+        .addEventListener("click", function() {
+
+            count++;
+
+            document.querySelector(
+                '[aria-label="Cart item count"]'
+            ).textContent = count;
+
+            if (count === 1) {
+                const item = document.createElement("li");
+                item.textContent = "Wireless Mouse";
+
+                document.getElementById(
+                    "cart-items"
+                ).appendChild(item);
+            }
+        });
+    </script>
+
+</body>
+</html>
